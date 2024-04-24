@@ -1,0 +1,10 @@
+#ifndef SNAKE_SNAKESFMLVIEW_H
+#define SNAKE_SNAKESFMLVIEW_H
+
+
+class snakeSFMLView {
+
+};
+
+
+#endif //SNAKE_SNAKESFMLVIEW_H

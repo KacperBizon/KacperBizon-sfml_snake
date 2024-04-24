@@ -1,6 +1,10 @@
 #include <iostream>
+#include "snake.h"
 
 int main() {
-    std::cout << "Hello, World!" << std::endl;
+    snake snake;
+
+    snake.debug_display();
+
     return 0;
 }
