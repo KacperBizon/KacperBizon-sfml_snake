@@ -4,7 +4,7 @@ snake::snake()
 {
     snakepos.push_back( sf::Vector2i(2,4) );
 
-    std::cout << snakepos[0].x;
+    std::cout << snakepos[0].x << " ";
     std::cout << snakepos[0].y << std::endl;
 }
 
