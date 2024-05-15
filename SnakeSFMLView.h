@@ -1,7 +1,3 @@
-//
-// Created by TrevorWorek on 15-May-24.
-//
-
 #ifndef SNAKE_SNAKESFMLVIEW_H
 #define SNAKE_SNAKESFMLVIEW_H
 
@@ -10,13 +6,19 @@
 #include "SnakeLogic.h"
 
 class SnakeSFMLView {
+    SnakeLogic& snake;
 
-    //sf::CircleShape part_of_snake;
+    int width;
+    int height;
+    int cellsize;
+
+    sf::CircleShape part_of_snake;
+    sf::RectangleShape frame;
 
 public:
-    SnakeSFMLView(SnakeLogic &snake, sf::RenderWindow& window);
+    SnakeSFMLView(SnakeLogic &s, sf::RenderWindow& window);
 
-    //void draw(sf::RenderWindow& window);
+    void draw(sf::RenderWindow& window);
 
 };
 

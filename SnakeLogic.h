@@ -6,21 +6,26 @@
 
 class SnakeLogic{
 
+    sf::Clock clock;
     std::vector <sf::Vector2i> snakepos;
-    int length;
-
-    int speed;
+    int length = 1;
+    int speed = 30;
     enum direction  { LEFT, UP, RIGHT, DOWN };
 
-    int height = 50;
-    int width = 60;
+    int height = 30*30;
+    int width = 30*30;
 
 public:
     SnakeLogic();
 
     void debug_display() const;
-    //update();
+    void update();
     //turn();
+
+    int get_width();
+    int get_height();
+    int get_length();
+    sf::Vector2i get_snake_pos(int element);
 };
 
 
