@@ -1,11 +1,10 @@
-#ifndef SNAKE_SNAKE_H
-#define SNAKE_SNAKE_H
+#ifndef SNAKE_SNAKELOGIC_H
+#define SNAKE_SNAKELOGIC_H
 
 #include <iostream>
 #include <SFML/Graphics.hpp>
-#include "Array2D.h"
 
-class snake{
+class SnakeLogic{
 
     std::vector <sf::Vector2i> snakepos;
     int length;
@@ -15,10 +14,9 @@ class snake{
 
     int height = 50;
     int width = 60;
-    Array2D<int> board {height, width};
 
 public:
-    snake();
+    SnakeLogic();
 
     void debug_display() const;
     //update();
@@ -26,4 +24,4 @@ public:
 };
 
 
-#endif //SNAKE_SNAKE_H
+#endif //SNAKE_SNAKELOGIC_H

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.26)
+cmake_minimum_required(VERSION 3.11)
 project(snake)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -31,9 +31,9 @@ ENDIF()
 find_package(SFML 2.5 COMPONENTS graphics audio REQUIRED)
 
 add_executable(snake main.cpp
-        snake.cpp
-        snake.h
-        snakeSFMLView.cpp
-        snakeSFMLView.h)
+        SnakeLogic.cpp
+        SnakeLogic.h
+        SnakeSFMLView.cpp
+        SnakeSFMLView.h)
 
 target_link_libraries(snake sfml-graphics)

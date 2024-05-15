@@ -1,6 +1,6 @@
-#include "snake.h"
+#include "SnakeLogic.h"
 
-snake::snake()
+SnakeLogic::SnakeLogic()
 {
     snakepos.push_back( sf::Vector2i(2,4) );
 
@@ -8,7 +8,7 @@ snake::snake()
     std::cout << snakepos[0].y << std::endl;
 }
 
-void snake::debug_display() const {
+void SnakeLogic::debug_display() const {
     for(int row = 0; row < height; ++row)
     {
         std::cout << '#';

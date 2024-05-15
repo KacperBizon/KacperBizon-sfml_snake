@@ -1,16 +1,18 @@
 #include <iostream>
-#include "snake.h"
-#include "snakeSFMLView.cpp"
+#include <SFML/Graphics.hpp>
+#include "SnakeLogic.h"
+#include "SnakeSFMLView.h"
 
 int main() {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Saper w C++/SFML");
+    sf::RenderWindow window(sf::VideoMode(800, 600), "Snake w C++/SFML");
     window.setVerticalSyncEnabled(false);
     window.setFramerateLimit(30);
 
-    snake game;
+    SnakeLogic snake;
+    //snake.debug_display();
 
-    //game.debug_display();
+    SnakeSFMLView view (snake, window);
+    //MSTextController ctrl (snake, view, window);
 
-    snakeSFMLView view (game, window);
     return 0;
 }
