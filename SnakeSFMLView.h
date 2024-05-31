@@ -16,7 +16,7 @@ class SnakeSFMLView {
     sf::RectangleShape frame;
 
 public:
-    SnakeSFMLView(SnakeLogic &s, sf::RenderWindow& window);
+    SnakeSFMLView(SnakeLogic &s);
 
     void draw(sf::RenderWindow& window);
 

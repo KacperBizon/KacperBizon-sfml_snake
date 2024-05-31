@@ -1,26 +1,17 @@
-#include <iostream>
-#include <SFML/Graphics.hpp>
 #include "SnakeLogic.h"
 #include "SnakeSFMLView.h"
+#include "SnakeSFMLController.h"
+
 //chrono
 int main() {
-    sf::RenderWindow window(sf::VideoMode(900, 900), "Snake w C++/SFML");
-    window.setVerticalSyncEnabled(false);
-    window.setFramerateLimit(30);
-
     SnakeLogic snake;
     //snake.debug_display();
 
-    SnakeSFMLView view (snake, window);
-    snake.update();
-    view.draw(window);
+    SnakeSFMLView view (snake);
 
-
-
-
-
-    //SnakeSFMLController ctrl (snake, view, window);//mna pewno window i waz ale dodatkowo mozna delkaracje tego window
-    //ctrl.play
+    //snake.update();
+    SnakeSFMLController ctrl (snake, view);
+    ctrl.play();
 
     return 0;
 }
