@@ -3,9 +3,8 @@
 
 SnakeSFMLView::SnakeSFMLView(SnakeLogic &s) : snake (s)
 {
-    height = snake.get_height();
-    width = snake.get_width();
-    cellsize = width / 30;
+    height = static_cast<float>(snake.get_height()) * cellsize;
+    width = static_cast<float>(snake.get_width()) * cellsize;
 
     frame.setSize(sf::Vector2f(width - cellsize, height - cellsize));
     frame.setOutlineThickness(cellsize / 2);

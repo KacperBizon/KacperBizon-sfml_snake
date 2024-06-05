@@ -8,15 +8,15 @@
 class SnakeSFMLView {
     SnakeLogic& snake;
 
-    int width;
-    int height;
-    int cellsize;
+    float width;
+    float height;
+    float cellsize = 30;
 
     sf::CircleShape part_of_snake;
     sf::RectangleShape frame;
 
 public:
-    SnakeSFMLView(SnakeLogic &s);
+    explicit SnakeSFMLView(SnakeLogic &s);
 
     void draw(sf::RenderWindow& window);
 

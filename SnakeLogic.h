@@ -12,8 +12,8 @@ class SnakeLogic{
     int speed = 30;
     enum direction  { LEFT, UP, RIGHT, DOWN };
 
-    int height = 30*30;
-    int width = 30*30;
+    int height = 30;
+    int width = 30;
 
 public:
     SnakeLogic();

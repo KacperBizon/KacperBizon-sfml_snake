@@ -5,7 +5,7 @@
 //chrono
 int main() {
     SnakeLogic snake;
-    //snake.debug_display();
+    snake.debug_display();
 
     SnakeSFMLView view (snake);
 

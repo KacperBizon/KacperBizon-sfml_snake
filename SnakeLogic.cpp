@@ -10,9 +10,9 @@ SnakeLogic::SnakeLogic()
 
 void SnakeLogic::debug_display() const
 {
+    std::cout << '#';
     for(int row = 0; row < height; ++row)
     {
-        std::cout << '#';
         for(int col = 0; col < width; ++col)
         {
             if(row == 0)
