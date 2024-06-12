@@ -3,9 +3,18 @@
 SnakeLogic::SnakeLogic()
 {
     previousTime = clock.getElapsedTime();
+    snakeDirection = DOWN;
 
-    snakepos.push_back( sf::Vector2i(2,4) );
-    snakepos.push_back( sf::Vector2i(2,5) );
+    snakepos.push_back( sf::Vector2i(180,60));
+    snakepos.push_back( sf::Vector2i(180,60));
+    snakepos.push_back( sf::Vector2i(180,60));
+    snakepos.push_back( sf::Vector2i(180,60));
+    snakepos.push_back( sf::Vector2i(180,60));
+    snakepos.push_back( sf::Vector2i(180,60));
+    snakepos.push_back( sf::Vector2i(180,60));
+    snakepos.push_back( sf::Vector2i(180,60));
+    snakepos.push_back( sf::Vector2i(180,60));
+    snakepos.push_back( sf::Vector2i(180,60));
 }
 
 void SnakeLogic::debug_display() const
@@ -36,11 +45,15 @@ void SnakeLogic::update()
 
 
 
-    //int distance = (currentTime.asMilliseconds() - previousTime.asMilliseconds())/speed;
-    if(currentTime.asMilliseconds() - previousTime.asMilliseconds() > 30)
+
+    if(isAlive() == 1)
     {
-        snakepos.insert(snakepos.begin() ,sf::Vector2i(snakepos[0].x + 1,snakepos[0].y));
-        snakepos.pop_back();
+        if(currentTime.asMilliseconds() - previousTime.asMilliseconds() > 40 / speed) {
+
+            steer();
+            isAlive();
+            previousTime = currentTime;
+        }
     }
 
 
@@ -48,20 +61,41 @@ void SnakeLogic::update()
 
 
 
-    previousTime = currentTime;
 }
 
-int SnakeLogic::get_width()
+void SnakeLogic::steer()
+{
+    switch (snakeDirection) {
+        case LEFT:
+            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x - bodysize, snakepos[0].y));
+            snakepos.pop_back();
+            break;
+        case UP:
+            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x, snakepos[0].y - bodysize));
+            snakepos.pop_back();
+            break;
+        case RIGHT:
+            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x + bodysize, snakepos[0].y));
+            snakepos.pop_back();
+            break;
+        case DOWN:
+            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x, snakepos[0].y + bodysize));
+            snakepos.pop_back();
+            break;
+    }
+}
+
+int SnakeLogic::get_width() const
 {
     return width;
 }
 
-int SnakeLogic::get_height()
+int SnakeLogic::get_height() const
 {
     return height;
 }
 
-int SnakeLogic::get_length()
+int SnakeLogic::get_length() const
 {
     return length;
 }
@@ -98,4 +132,15 @@ void SnakeLogic::turn(sf::Keyboard::Key key)
         default:
             break;
     }
+}
+
+bool SnakeLogic::isAlive() {
+    //left right
+    if((snakepos[0].x < 2 * bodysize) || (snakepos[0].x > width - 4 * bodysize))
+        return false;
+    //up down
+    if((snakepos[0].y < 2 * bodysize) || (snakepos[0].y > width - 4 * bodysize))
+        return false;
+
+    return true;
 }

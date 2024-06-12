@@ -11,26 +11,32 @@ class SnakeLogic{
     sf::Time currentTime;
     sf::Time previousTime;
 
+    //stale na razie
+    const int height = 900;
+    const int width = 900;
+
+    //zmienne wartosci dla snake
     std::vector <sf::Vector2i> snakepos;
-    int length = 2;
-    int speed = 30;
+    int length = 10;
+    float speed = 1;
+    int bodysize = 15;
 
     enum direction  { LEFT, UP, RIGHT, DOWN };
     direction snakeDirection;
-
-    int height = 30;
-    int width = 30;
 
 public:
     SnakeLogic();
 
     void debug_display() const;
+
     void update();
     void turn(sf::Keyboard::Key);
+    void steer();
+    bool isAlive();
 
-    int get_width();
-    int get_height();
-    int get_length();
+    [[nodiscard]] int get_width() const;
+    [[nodiscard]] int get_height() const;
+    [[nodiscard]] int get_length() const;
     sf::Vector2i get_snake_pos(int element);
 };
 

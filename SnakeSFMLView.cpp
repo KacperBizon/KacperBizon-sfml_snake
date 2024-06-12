@@ -3,8 +3,8 @@
 
 SnakeSFMLView::SnakeSFMLView(SnakeLogic &s) : snake (s)
 {
-    height = static_cast<float>(snake.get_height()) * cellsize;
-    width = static_cast<float>(snake.get_width()) * cellsize;
+    height = static_cast<float>(snake.get_height());
+    width = static_cast<float>(snake.get_width());
 
     frame.setSize(sf::Vector2f(width - cellsize, height - cellsize));
     frame.setOutlineThickness(cellsize / 2);
@@ -14,8 +14,6 @@ SnakeSFMLView::SnakeSFMLView(SnakeLogic &s) : snake (s)
 
     part_of_snake.setRadius(cellsize / 2);
     part_of_snake.setFillColor(sf::Color(12, 34, 8));
-
-
 }
 
 void SnakeSFMLView::draw(sf::RenderWindow &window)
@@ -32,15 +30,15 @@ void SnakeSFMLView::draw(sf::RenderWindow &window)
             sf::Vector2i pos_intermediate;
             pos_intermediate = snake.get_snake_pos(len + 1);
 
-            part_of_snake.setPosition( 0.5*(pos.x + pos_intermediate.x) * cellsize, 0.5*(pos.y + pos_intermediate.y) * cellsize);
+            part_of_snake.setPosition( 0.5*(pos.x + pos_intermediate.x), 0.5*(pos.y + pos_intermediate.y));
             window.draw(part_of_snake);
         }
 
 
-        part_of_snake.setPosition(pos.x * cellsize, pos.y * cellsize);
+        part_of_snake.setPosition(pos.x, pos.y);
         window.draw(part_of_snake);
 
 
-        part_of_snake.setPosition(snake.get_snake_pos(len).x * cellsize, snake.get_snake_pos(len).y * cellsize);
+        part_of_snake.setPosition(snake.get_snake_pos(len).x, snake.get_snake_pos(len).y);
     }
 }
