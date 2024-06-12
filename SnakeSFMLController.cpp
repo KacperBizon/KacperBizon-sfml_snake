@@ -23,13 +23,16 @@ void SnakeSFMLController::play()
 
 
 
+            snake.update();
 
-            if (event.type == sf::Event::MouseButtonPressed)
+
+
+
+            if (event.type == sf::Event::KeyPressed)
             {
-//int row = (event.mouseButton.y - offset_y) / size;
-//int col = (event.mouseButton.x - offset_x) / size;
-
+                snake.turn(event.key.code);
             }
+
 
 
 

@@ -4,13 +4,19 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 
+
 class SnakeLogic{
 
     sf::Clock clock;
+    sf::Time currentTime;
+    sf::Time previousTime;
+
     std::vector <sf::Vector2i> snakepos;
-    int length = 1;
+    int length = 2;
     int speed = 30;
+
     enum direction  { LEFT, UP, RIGHT, DOWN };
+    direction snakeDirection;
 
     int height = 30;
     int width = 30;
@@ -20,7 +26,7 @@ public:
 
     void debug_display() const;
     void update();
-    //turn();
+    void turn(sf::Keyboard::Key);
 
     int get_width();
     int get_height();

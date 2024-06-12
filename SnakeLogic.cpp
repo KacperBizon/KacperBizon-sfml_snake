@@ -2,10 +2,10 @@
 
 SnakeLogic::SnakeLogic()
 {
-    snakepos.push_back( sf::Vector2i(2,4) );
+    previousTime = clock.getElapsedTime();
 
-    std::cout << snakepos[0].x << " ";
-    std::cout << snakepos[0].y << std::endl;
+    snakepos.push_back( sf::Vector2i(2,4) );
+    snakepos.push_back( sf::Vector2i(2,5) );
 }
 
 void SnakeLogic::debug_display() const
@@ -30,8 +30,25 @@ void SnakeLogic::debug_display() const
 
 void SnakeLogic::update()
 {
-    sf::Time time = clock.getElapsedTime();
-    std::cout << time.asSeconds() << std::endl;
+    currentTime = clock.getElapsedTime();
+
+
+
+
+
+    //int distance = (currentTime.asMilliseconds() - previousTime.asMilliseconds())/speed;
+    if(currentTime.asMilliseconds() - previousTime.asMilliseconds() > 30)
+    {
+        snakepos.insert(snakepos.begin() ,sf::Vector2i(snakepos[0].x + 1,snakepos[0].y));
+        snakepos.pop_back();
+    }
+
+
+
+
+
+
+    previousTime = currentTime;
 }
 
 int SnakeLogic::get_width()
@@ -44,10 +61,41 @@ int SnakeLogic::get_height()
     return height;
 }
 
-int SnakeLogic::get_length() {
+int SnakeLogic::get_length()
+{
     return length;
 }
 
-sf::Vector2i SnakeLogic::get_snake_pos(int element) {
+sf::Vector2i SnakeLogic::get_snake_pos(int element)
+{
     return snakepos[element];
+}
+
+void SnakeLogic::turn(sf::Keyboard::Key key)
+{
+    switch(key)
+    {
+        case sf::Keyboard::A:
+            if (snakeDirection != RIGHT)
+                snakeDirection = LEFT;
+            break;
+
+        case sf::Keyboard::W:
+            if (snakeDirection != DOWN)
+                snakeDirection = UP;
+            break;
+
+        case sf::Keyboard::D:
+            if (snakeDirection != LEFT)
+                snakeDirection = RIGHT;
+            break;
+
+        case sf::Keyboard::S:
+            if (snakeDirection != UP)
+                snakeDirection = DOWN;
+            break;
+
+        default:
+            break;
+    }
 }
