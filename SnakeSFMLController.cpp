@@ -27,7 +27,7 @@ void SnakeSFMLController::play()
                 snake.turn(event.key.code);
             }
         }
-        window.clear( );
+        window.clear();
 
         view.draw(window);
         window.display();

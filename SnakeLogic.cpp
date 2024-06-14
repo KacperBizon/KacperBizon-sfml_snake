@@ -4,17 +4,13 @@ SnakeLogic::SnakeLogic()
 {
     previousTime = clock.getElapsedTime();
     snakeDirection = DOWN;
+    snakepos.push_back(sf::Vector2i(15,16));
+    for(int i =1; i < 400; i++)
+    {
+        snakepos.push_back(sf::Vector2i(15,15));
+    }
 
-    snakepos.push_back( sf::Vector2i(180,60));
-    snakepos.push_back( sf::Vector2i(180,60));
-    snakepos.push_back( sf::Vector2i(180,60));
-    snakepos.push_back( sf::Vector2i(180,60));
-    snakepos.push_back( sf::Vector2i(180,60));
-    snakepos.push_back( sf::Vector2i(180,60));
-    snakepos.push_back( sf::Vector2i(180,60));
-    snakepos.push_back( sf::Vector2i(180,60));
-    snakepos.push_back( sf::Vector2i(180,60));
-    snakepos.push_back( sf::Vector2i(180,60));
+
 }
 
 void SnakeLogic::debug_display() const
@@ -46,15 +42,35 @@ void SnakeLogic::update()
 
 
 
+
+
+    //is alive i pozycja jako traktowana jako int ale wyslwietlanie jako float
     if(isAlive() == 1)
     {
-        if(currentTime.asMilliseconds() - previousTime.asMilliseconds() > 40 / speed) {
 
-            steer();
+
+
+
+    for(int i = 0; i < speed * (currentTime.asMilliseconds() - previousTime.asMilliseconds()); ++i)
+        {
+++counter;
+            goForward();
+
+            if(counter >= 30)
+            {
+                currentDirection = snakeDirection;
+                counter = 0;
+            }
+        }
+
+
+
             isAlive();
             previousTime = currentTime;
-        }
+
     }
+
+
 
 
 
@@ -63,23 +79,23 @@ void SnakeLogic::update()
 
 }
 
-void SnakeLogic::steer()
+void SnakeLogic::goForward()
 {
-    switch (snakeDirection) {
+    switch (currentDirection) {
         case LEFT:
-            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x - bodysize, snakepos[0].y));
+            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x - 1, snakepos[0].y));
             snakepos.pop_back();
             break;
         case UP:
-            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x, snakepos[0].y - bodysize));
+            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x, snakepos[0].y - 1));
             snakepos.pop_back();
             break;
         case RIGHT:
-            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x + bodysize, snakepos[0].y));
+            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x + 1, snakepos[0].y));
             snakepos.pop_back();
             break;
         case DOWN:
-            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x, snakepos[0].y + bodysize));
+            snakepos.insert(snakepos.begin(), sf::Vector2i(snakepos[0].x, snakepos[0].y + 1));
             snakepos.pop_back();
             break;
     }
@@ -110,21 +126,25 @@ void SnakeLogic::turn(sf::Keyboard::Key key)
     switch(key)
     {
         case sf::Keyboard::A:
+        case sf::Keyboard::Left:
             if (snakeDirection != RIGHT)
                 snakeDirection = LEFT;
             break;
 
         case sf::Keyboard::W:
+        case sf::Keyboard::Up:
             if (snakeDirection != DOWN)
                 snakeDirection = UP;
             break;
 
         case sf::Keyboard::D:
+        case sf::Keyboard::Right:
             if (snakeDirection != LEFT)
                 snakeDirection = RIGHT;
             break;
 
         case sf::Keyboard::S:
+        case sf::Keyboard::Down:
             if (snakeDirection != UP)
                 snakeDirection = DOWN;
             break;
@@ -136,11 +156,17 @@ void SnakeLogic::turn(sf::Keyboard::Key key)
 
 bool SnakeLogic::isAlive() {
     //left right
-    if((snakepos[0].x < 2 * bodysize) || (snakepos[0].x > width - 4 * bodysize))
+    if((snakepos[0].x < 1 * bodysize) || (snakepos[0].x > width - 3 * bodysize))
         return false;
     //up down
-    if((snakepos[0].y < 2 * bodysize) || (snakepos[0].y > width - 4 * bodysize))
+    if((snakepos[0].y < 1 * bodysize) || (snakepos[0].y > width - 3 * bodysize))
         return false;
+
+    for(int i = 1; i < length; ++i)
+        if(snakepos[0].x == snakepos[i].x && snakepos[0].y == snakepos[i].y)
+           return false;
+
 
     return true;
 }
+//klinkniecie = ruch i nie da sie zmienic tylko wynonuje
