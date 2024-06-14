@@ -58,7 +58,12 @@ void SnakeLogic::update()
 
             if(counter >= 30)
             {
-                currentDirection = snakeDirection;
+                if(!nextmove.empty())
+                {
+                    currentDirection = nextmove[0];
+                    nextmove.erase(nextmove.begin());
+                }
+
                 counter = 0;
             }
         }
@@ -121,36 +126,45 @@ sf::Vector2i SnakeLogic::get_snake_pos(int element)
     return snakepos[element];
 }
 
-void SnakeLogic::turn(sf::Keyboard::Key key)
+void SnakeLogic::turn(sf::Keyboard::Key &key)
 {
     switch(key)
     {
         case sf::Keyboard::A:
         case sf::Keyboard::Left:
-            if (snakeDirection != RIGHT)
-                snakeDirection = LEFT;
+            pushMove(LEFT, RIGHT);
             break;
 
         case sf::Keyboard::W:
         case sf::Keyboard::Up:
-            if (snakeDirection != DOWN)
-                snakeDirection = UP;
+            pushMove(UP, DOWN);
             break;
 
         case sf::Keyboard::D:
         case sf::Keyboard::Right:
-            if (snakeDirection != LEFT)
-                snakeDirection = RIGHT;
+            pushMove(RIGHT, LEFT);
             break;
 
         case sf::Keyboard::S:
         case sf::Keyboard::Down:
-            if (snakeDirection != UP)
-                snakeDirection = DOWN;
+            pushMove(DOWN, UP);
             break;
 
         default:
             break;
+    }
+}
+
+void SnakeLogic::pushMove(direction move, direction moveNotToTake)
+{
+    if(nextmove.empty())
+    {
+        nextmove.push_back(move);
+    }
+    else
+    {
+        if (nextmove.back() != moveNotToTake)
+            nextmove.push_back(move);
     }
 }
 

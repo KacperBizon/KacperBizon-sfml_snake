@@ -36,7 +36,8 @@ public:
     void debug_display() const;
 
     void update();
-    void turn(sf::Keyboard::Key);
+    void turn(sf::Keyboard::Key &);
+    void pushMove(direction move, direction moveNotToTake);
     void goForward();
     bool isAlive();
 

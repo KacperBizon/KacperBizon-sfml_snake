@@ -25,20 +25,21 @@ void SnakeSFMLView::draw(sf::RenderWindow &window)
         sf::Vector2i pos;
         pos = snake.get_snake_pos(len);
 
-        if(len != snake.get_length() - 1)
-        {
-            sf::Vector2i pos_intermediate;
-            pos_intermediate = snake.get_snake_pos(len + 1);
-
-            part_of_snake.setPosition( 0.5*(pos.x + pos_intermediate.x), 0.5*(pos.y + pos_intermediate.y));
-            window.draw(part_of_snake);
-        }
-
+//        if(len != snake.get_length() - 1)
+//        {
+//            sf::Vector2i pos_intermediate;
+//            pos_intermediate = snake.get_snake_pos(len + 1);
+//
+//            part_of_snake.setPosition( 0.5*(pos.x + pos_intermediate.x), 0.5*(pos.y + pos_intermediate.y));
+//            window.draw(part_of_snake);
+//        }
+        if(len % 25 == 0)
+            part_of_snake.setFillColor(sf::Color(rand() % 44 + 12, rand() % 44 + 34, rand() % 34 + 8));
 
         part_of_snake.setPosition(pos.x, pos.y);
         window.draw(part_of_snake);
 
 
-        part_of_snake.setPosition(snake.get_snake_pos(len).x, snake.get_snake_pos(len).y);
+        //part_of_snake.setPosition(snake.get_snake_pos(len).x, snake.get_snake_pos(len).y);
     }
 }
