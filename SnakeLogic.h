@@ -4,31 +4,34 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 
-
 class SnakeLogic{
 
     sf::Clock clock;
     sf::Time currentTime;
     sf::Time previousTime;
+    int appleTime = 0;
 
     enum direction  { LEFT, UP, RIGHT, DOWN };
-    direction snakeDirection;
+    std::vector <direction> nextmove;
     direction currentDirection;
+    direction previousDirection;
 
+    std::vector <sf::Vector2i> snakepos;
+    float MovesToMake = 0;
+    int consecutiveMovesCounter = 0;
+    int length = 400;
+    float speed = 0.2;
 
-    //stale na razie
+    //apple
+    std::vector <sf::Vector2i> apple;
+    void addApple();
+
+    //stale
     const int height = 900;
     const int width = 900;
+    const int bodysize = 15;
 
-    //zmienne wartosci dla snake
-    std::vector <sf::Vector2i> snakepos;
-    std::vector <direction> nextmove;
-
-    int length = 400;
-    float speed = 0.1;
-    int bodysize = 15;
-    int counter = 0;
-
+    void WasAppleEaten();
 
 public:
     SnakeLogic();
@@ -45,6 +48,9 @@ public:
     [[nodiscard]] int get_height() const;
     [[nodiscard]] int get_length() const;
     sf::Vector2i get_snake_pos(int element);
+
+    [[nodiscard]] unsigned get_AppleCount() const;
+    sf::Vector2i get_apple_pos(int element);
 };
 
 

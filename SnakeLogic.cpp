@@ -3,14 +3,13 @@
 SnakeLogic::SnakeLogic()
 {
     previousTime = clock.getElapsedTime();
-    snakeDirection = DOWN;
-    snakepos.push_back(sf::Vector2i(15,16));
-    for(int i =1; i < 400; i++)
+    snakepos.emplace_back(435,435);
+    for(int i = 1; i < 400; i++)
     {
-        snakepos.push_back(sf::Vector2i(15,15));
+        snakepos.emplace_back(435,434);
     }
-
-
+    currentDirection = DOWN;
+    previousDirection = DOWN;
 }
 
 void SnakeLogic::debug_display() const
@@ -36,52 +35,44 @@ void SnakeLogic::debug_display() const
 void SnakeLogic::update()
 {
     currentTime = clock.getElapsedTime();
+    int elapsedTime = (currentTime.asMilliseconds() - previousTime.asMilliseconds());
+    appleTime += elapsedTime;
+    previousTime = currentTime;
 
-
-
-
-
-
-
-
-    //is alive i pozycja jako traktowana jako int ale wyslwietlanie jako float
-    if(isAlive() == 1)
+    //apple
+    if(appleTime > 2000)
     {
-
-
-
-
-    for(int i = 0; i < speed * (currentTime.asMilliseconds() - previousTime.asMilliseconds()); ++i)
-        {
-++counter;
-            goForward();
-
-            if(counter >= 30)
-            {
-                if(!nextmove.empty())
-                {
-                    currentDirection = nextmove[0];
-                    nextmove.erase(nextmove.begin());
-                }
-
-                counter = 0;
-            }
-        }
-
-
-
-            isAlive();
-            previousTime = currentTime;
-
+        addApple();
+        appleTime -= 2000;
     }
 
 
+    //moves
+    MovesToMake += (speed  * elapsedTime);
 
+    while(MovesToMake > 0)
+    {
+        ++consecutiveMovesCounter;
 
+        if(!isAlive())
+                return;
 
+        WasAppleEaten();
+        goForward();
 
+        if(consecutiveMovesCounter >= bodysize * 2)
+        {
+            if(!nextmove.empty())
+            {
+                currentDirection = nextmove[0];
+                previousDirection = nextmove[0];
 
-
+                nextmove.erase(nextmove.begin());
+            }
+            consecutiveMovesCounter = 0;
+        }
+        --MovesToMake;
+    }
 }
 
 void SnakeLogic::goForward()
@@ -104,21 +95,6 @@ void SnakeLogic::goForward()
             snakepos.pop_back();
             break;
     }
-}
-
-int SnakeLogic::get_width() const
-{
-    return width;
-}
-
-int SnakeLogic::get_height() const
-{
-    return height;
-}
-
-int SnakeLogic::get_length() const
-{
-    return length;
 }
 
 sf::Vector2i SnakeLogic::get_snake_pos(int element)
@@ -159,7 +135,8 @@ void SnakeLogic::pushMove(direction move, direction moveNotToTake)
 {
     if(nextmove.empty())
     {
-        nextmove.push_back(move);
+        if(previousDirection != moveNotToTake)
+            nextmove.push_back(move);
     }
     else
     {
@@ -169,18 +146,75 @@ void SnakeLogic::pushMove(direction move, direction moveNotToTake)
 }
 
 bool SnakeLogic::isAlive() {
+
+    int x = snakepos[0].x;
+    int y = snakepos[0].y;
+
     //left right
-    if((snakepos[0].x < 1 * bodysize) || (snakepos[0].x > width - 3 * bodysize))
+    if ((snakepos[0].x < 1 * bodysize) || (snakepos[0].x > width - 3 * bodysize))
         return false;
     //up down
-    if((snakepos[0].y < 1 * bodysize) || (snakepos[0].y > width - 3 * bodysize))
+    if ((snakepos[0].y < 1 * bodysize) || (snakepos[0].y > width - 3 * bodysize))
         return false;
 
-    for(int i = 1; i < length; ++i)
-        if(snakepos[0].x == snakepos[i].x && snakepos[0].y == snakepos[i].y)
-           return false;
+    for (int i = 1; i < length; ++i)
+    {
+
+        if((x == snakepos[i].x) && (y == snakepos[i].y))
+            return false;
+    }
 
 
     return true;
 }
-//klinkniecie = ruch i nie da sie zmienic tylko wynonuje
+
+void SnakeLogic::addApple() {
+    sf::Vector2i applepos;
+
+    do{
+        applepos = sf::Vector2i((rand() % 29) * 30 + 15, (rand() % 29) * 30 + 15);
+
+    }while (std::find(snakepos.begin(), snakepos.end(), applepos) != snakepos.end());
+
+    apple.emplace_back(applepos);
+}
+//std::find(apple.begin(), apple.end(), applepos) != apple.end()
+int SnakeLogic::get_width() const
+{
+    return width;
+}
+
+int SnakeLogic::get_height() const
+{
+    return height;
+}
+
+int SnakeLogic::get_length() const
+{
+    return length;
+}
+
+unsigned int SnakeLogic::get_AppleCount() const
+{
+    return apple.size();
+}
+
+sf::Vector2i SnakeLogic::get_apple_pos(int element)
+{
+    return apple[element];
+}
+
+void SnakeLogic::WasAppleEaten()
+{
+    for (unsigned int i = 0; i < get_AppleCount(); ++i)
+        if((snakepos[0].x == apple[i].x) && (snakepos[0].y == apple[i].y))
+        {
+            apple.erase(apple.begin() + static_cast<int>(i));
+
+            length += 100;
+            for(int j = 0; j < 100; ++j)
+            {
+                snakepos.emplace_back(snakepos[length - 101].x, snakepos[length - 101].y);
+            }
+        }
+}

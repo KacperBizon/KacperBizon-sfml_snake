@@ -11,15 +11,17 @@ class SnakeSFMLView {
     float width;
     float height;
     float cellsize = 30;
+    std::vector<sf::Color> colorTable;
 
     sf::CircleShape part_of_snake;
     sf::RectangleShape frame;
-
+    sf::CircleShape apple;
 public:
     explicit SnakeSFMLView(SnakeLogic &s);
 
     void draw(sf::RenderWindow& window);
 
+    void changeSnakeColor();
 };
 
 

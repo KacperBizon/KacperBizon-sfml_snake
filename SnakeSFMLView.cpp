@@ -13,33 +13,48 @@ SnakeSFMLView::SnakeSFMLView(SnakeLogic &s) : snake (s)
     frame.setOutlineColor(sf::Color(30,150,17));
 
     part_of_snake.setRadius(cellsize / 2);
-    part_of_snake.setFillColor(sf::Color(12, 34, 8));
+    apple.setRadius(cellsize / 2);
+    apple.setFillColor(sf::Color(200, 17,40));
+
+    colorTable.resize(4);
+    colorTable[0] = sf::Color(rand() % 22 + 32, rand() % 22 + 54, rand() % 13 + 28);
+    colorTable[1] = sf::Color(rand() % 22 + 32, rand() % 22 + 54, rand() % 13 + 28);
+    colorTable[2] = sf::Color(rand() % 22 + 32, rand() % 22 + 54, rand() % 13 + 28);
+    colorTable[3] = sf::Color(rand() % 22 + 32, rand() % 22 + 54, rand() % 13 + 28);
 }
 
 void SnakeSFMLView::draw(sf::RenderWindow &window)
 {
     window.draw(frame);
 
-    for(int len = 0; len < snake.get_length(); ++len)
+    if(rand() % 120 == 0)
+    changeSnakeColor();
+
+    for(int len = 0; len < snake.get_length(); len+=5)
     {
+        part_of_snake.setFillColor(colorTable[(len / 25) % 4]);
+
         sf::Vector2i pos;
         pos = snake.get_snake_pos(len);
 
-//        if(len != snake.get_length() - 1)
-//        {
-//            sf::Vector2i pos_intermediate;
-//            pos_intermediate = snake.get_snake_pos(len + 1);
-//
-//            part_of_snake.setPosition( 0.5*(pos.x + pos_intermediate.x), 0.5*(pos.y + pos_intermediate.y));
-//            window.draw(part_of_snake);
-//        }
-        if(len % 25 == 0)
-            part_of_snake.setFillColor(sf::Color(rand() % 44 + 12, rand() % 44 + 34, rand() % 34 + 8));
-
         part_of_snake.setPosition(pos.x, pos.y);
         window.draw(part_of_snake);
-
-
-        //part_of_snake.setPosition(snake.get_snake_pos(len).x, snake.get_snake_pos(len).y);
     }
+
+    for(int AppleNo = 0; AppleNo < snake.get_AppleCount(); ++AppleNo)
+    {
+        sf::Vector2i pos;
+        pos = snake.get_apple_pos(AppleNo);
+
+        apple.setPosition(static_cast<float>(pos.x), static_cast<float>(pos.y));
+        window.draw(apple);
+    }
+}
+
+void SnakeSFMLView::changeSnakeColor()
+{
+    colorTable[0] = sf::Color(rand() % 44 + 22, rand() % 44 + 44, rand() % 34 + 18);
+    colorTable[1] = sf::Color(rand() % 44 + 22, rand() % 44 + 44, rand() % 34 + 18);
+    colorTable[2] = sf::Color(rand() % 44 + 22, rand() % 44 + 44, rand() % 34 + 18);
+    colorTable[3] = sf::Color(rand() % 44 + 22, rand() % 44 + 44, rand() % 34 + 18);
 }
