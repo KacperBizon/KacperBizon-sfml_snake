@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <SFML/Graphics.hpp>
+#include <deque>
 
 class SnakeLogic{
 
@@ -16,7 +17,7 @@ class SnakeLogic{
     direction currentDirection;
     direction previousDirection;
 
-    std::vector <sf::Vector2i> snakepos;
+    std::deque <sf::Vector2i> snakepos;
     float MovesToMake = 0;
     int consecutiveMovesCounter = 0;
     int length = 400;
