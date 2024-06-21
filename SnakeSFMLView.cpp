@@ -3,6 +3,12 @@
 
 SnakeSFMLView::SnakeSFMLView(SnakeLogic &s) : snake (s)
 {
+    font.loadFromFile("../arial.ttf");
+    text.setFont(font);
+    text.setCharacterSize(50);
+    text.setFillColor(sf::Color::White);
+    text.setPosition(20.f, 10.f);
+
     height = static_cast<float>(snake.get_height());
     width = static_cast<float>(snake.get_width());
 
@@ -28,7 +34,7 @@ void SnakeSFMLView::draw(sf::RenderWindow &window)
     window.draw(frame);
 
     if(rand() % 120 == 0)
-    changeSnakeColor();
+        changeSnakeColor();
 
     for(int len = 0; len < snake.get_length(); len+=5)
     {
@@ -41,14 +47,18 @@ void SnakeSFMLView::draw(sf::RenderWindow &window)
         window.draw(part_of_snake);
     }
 
-    for(int AppleNo = 0; AppleNo < snake.get_AppleCount(); ++AppleNo)
+    for(unsigned int AppleNo = 0; AppleNo < snake.get_AppleCount(); ++AppleNo)
     {
         sf::Vector2i pos;
-        pos = snake.get_apple_pos(AppleNo);
+        pos = snake.get_apple_pos(static_cast<int>(AppleNo));
 
         apple.setPosition(static_cast<float>(pos.x), static_cast<float>(pos.y));
         window.draw(apple);
     }
+
+    std::string scoreText = "Score: " + std::to_string(snake.get_score());
+    text.setString(scoreText);
+    window.draw(text);
 }
 
 void SnakeSFMLView::changeSnakeColor()
@@ -57,4 +67,9 @@ void SnakeSFMLView::changeSnakeColor()
     colorTable[1] = sf::Color(rand() % 44 + 22, rand() % 44 + 44, rand() % 34 + 18);
     colorTable[2] = sf::Color(rand() % 44 + 22, rand() % 44 + 44, rand() % 34 + 18);
     colorTable[3] = sf::Color(rand() % 44 + 22, rand() % 44 + 44, rand() % 34 + 18);
+}
+
+void SnakeSFMLView::drawLeaderboard(sf::RenderWindow &window)
+{
+    window.draw(frame);
 }

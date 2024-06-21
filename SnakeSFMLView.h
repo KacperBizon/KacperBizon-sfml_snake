@@ -16,10 +16,14 @@ class SnakeSFMLView {
     sf::CircleShape part_of_snake;
     sf::RectangleShape frame;
     sf::CircleShape apple;
+    sf::Font font;
+    sf::Text text;
+
 public:
     explicit SnakeSFMLView(SnakeLogic &s);
 
     void draw(sf::RenderWindow& window);
+    void drawLeaderboard(sf::RenderWindow& window);
 
     void changeSnakeColor();
 };

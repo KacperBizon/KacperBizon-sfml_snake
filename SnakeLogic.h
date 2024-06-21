@@ -8,8 +8,8 @@
 class SnakeLogic{
 
     sf::Clock clock;
-    sf::Time currentTime;
     sf::Time previousTime;
+    sf::Time currentTime;
     int appleTime = 0;
 
     enum direction  { LEFT, UP, RIGHT, DOWN };
@@ -21,7 +21,7 @@ class SnakeLogic{
     float MovesToMake = 0;
     int consecutiveMovesCounter = 0;
     int length = 400;
-    float speed = 0.2;
+    int score = 0;
 
     //apple
     std::vector <sf::Vector2i> apple;
@@ -32,14 +32,17 @@ class SnakeLogic{
     const int width = 900;
     const int bodysize = 15;
 
-    void WasAppleEaten();
+    bool WasAppleEaten();
 
 public:
     SnakeLogic();
 
+    float speed = 0.2;
+
     void debug_display() const;
 
     void update();
+    void setTime();
     void turn(sf::Keyboard::Key &);
     void pushMove(direction move, direction moveNotToTake);
     void goForward();
@@ -48,6 +51,7 @@ public:
     [[nodiscard]] int get_width() const;
     [[nodiscard]] int get_height() const;
     [[nodiscard]] int get_length() const;
+    [[nodiscard]] int get_score() const;
     sf::Vector2i get_snake_pos(int element);
 
     [[nodiscard]] unsigned get_AppleCount() const;

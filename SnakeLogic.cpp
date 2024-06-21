@@ -2,11 +2,10 @@
 
 SnakeLogic::SnakeLogic()
 {
-    previousTime = clock.getElapsedTime();
-    snakepos.emplace_back(435,435);
+    snakepos.emplace_back(615,165);
     for(int i = 1; i < 400; i++)
     {
-        snakepos.emplace_back(435,434);
+        snakepos.emplace_back(615,164);
     }
     currentDirection = DOWN;
     previousDirection = DOWN;
@@ -14,30 +13,41 @@ SnakeLogic::SnakeLogic()
 
 void SnakeLogic::debug_display() const
 {
-    std::cout << '#';
-    for(int row = 0; row < height; ++row)
-    {
-        for(int col = 0; col < width; ++col)
-        {
-            if(row == 0)
-                std::cout << '#';
-            else if(row == height - 1)
-                std::cout << '#';
-            else
-                std::cout << "-";
-        }
-
-        std::cout << '#';
+    if(currentTime.asMilliseconds() % 1000 == 0) {
+        std::cout << currentTime.asMilliseconds() << std::endl;
+        std::cout << previousTime.asMilliseconds() << std::endl;
+        std::cout << appleTime << std::endl;
         std::cout << std::endl;
+
+        if (!nextmove.empty())
+            std::cout << nextmove[0] << std::endl;
+
+        std::cout << currentDirection << std::endl;
+        std::cout << previousDirection << std::endl;
+        std::cout << std::endl;
+
+        if (!snakepos.empty())
+            std::cout << "x: " << snakepos[0].x << "     y: " << snakepos[0].y << std::endl;
+        std::cout << std::endl;
+
+        std::cout << length << std::endl;
+        std::cout << speed << std::endl;
+        std::cout << score << std::endl;
     }
 }
 
 void SnakeLogic::update()
 {
+    if(!isAlive())
+        return;
+
     currentTime = clock.getElapsedTime();
     int elapsedTime = (currentTime.asMilliseconds() - previousTime.asMilliseconds());
     appleTime += elapsedTime;
     previousTime = currentTime;
+
+    //score
+    score += elapsedTime / 10;
 
     //apple
     if(appleTime > 2000)
@@ -57,7 +67,9 @@ void SnakeLogic::update()
         if(!isAlive())
                 return;
 
-        WasAppleEaten();
+        if(WasAppleEaten())
+            score += 500;
+
         goForward();
 
         if(consecutiveMovesCounter >= bodysize * 2)
@@ -159,9 +171,12 @@ bool SnakeLogic::isAlive() {
 
     for (int i = 1; i < length; ++i)
     {
-
         if((x == snakepos[i].x) && (y == snakepos[i].y))
+        {
             return false;
+        }
+
+
     }
 
 
@@ -178,7 +193,7 @@ void SnakeLogic::addApple() {
 
     apple.emplace_back(applepos);
 }
-//std::find(apple.begin(), apple.end(), applepos) != apple.end()
+
 int SnakeLogic::get_width() const
 {
     return width;
@@ -204,7 +219,7 @@ sf::Vector2i SnakeLogic::get_apple_pos(int element)
     return apple[element];
 }
 
-void SnakeLogic::WasAppleEaten()
+bool SnakeLogic::WasAppleEaten()
 {
     for (unsigned int i = 0; i < get_AppleCount(); ++i)
         if((snakepos[0].x == apple[i].x) && (snakepos[0].y == apple[i].y))
@@ -216,5 +231,16 @@ void SnakeLogic::WasAppleEaten()
             {
                 snakepos.emplace_back(snakepos[length - 101].x, snakepos[length - 101].y);
             }
+            return true;
         }
+    return false;
+}
+
+int SnakeLogic::get_score() const {
+    return score;
+}
+
+void SnakeLogic::setTime()
+{
+    previousTime = clock.getElapsedTime();;
 }
