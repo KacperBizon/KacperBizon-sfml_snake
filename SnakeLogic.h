@@ -20,7 +20,7 @@ class SnakeLogic{
     std::deque <sf::Vector2i> snakepos;
     float MovesToMake = 0;
     int consecutiveMovesCounter = 0;
-    int length = 400;
+    int length = 200;
     int score = 0;
 
     //apple

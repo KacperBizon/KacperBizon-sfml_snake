@@ -3,7 +3,7 @@
 SnakeLogic::SnakeLogic()
 {
     snakepos.emplace_back(615,165);
-    for(int i = 1; i < 400; i++)
+    for(int i = 1; i < 200; i++)
     {
         snakepos.emplace_back(615,164);
     }
@@ -58,7 +58,7 @@ void SnakeLogic::update()
 
 
     //moves
-    MovesToMake += (speed  * elapsedTime);
+    MovesToMake += (speed  * static_cast<float>(elapsedTime));
 
     while(MovesToMake > 0)
     {
@@ -242,5 +242,5 @@ int SnakeLogic::get_score() const {
 
 void SnakeLogic::setTime()
 {
-    previousTime = clock.getElapsedTime();;
+    previousTime = clock.getElapsedTime();
 }

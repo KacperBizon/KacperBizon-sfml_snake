@@ -43,7 +43,7 @@ void SnakeSFMLView::draw(sf::RenderWindow &window)
         sf::Vector2i pos;
         pos = snake.get_snake_pos(len);
 
-        part_of_snake.setPosition(pos.x, pos.y);
+        part_of_snake.setPosition(static_cast<float>(pos.x), static_cast<float>(pos.y));
         window.draw(part_of_snake);
     }
 

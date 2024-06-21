@@ -111,12 +111,11 @@ void SnakeSFMLController::play()
                         }
                     }
                 }
-                window.draw(InfoText);
                 view.draw(window);
+                window.draw(InfoText);
                 for (int i = 0; i < 4; i++)
-                {
                     window.draw(menuTexts[i]);
-                }
+
                 window.display();
 
                 break;
@@ -148,7 +147,7 @@ void SnakeSFMLController::play()
                     }
                     infile.close();
 
-                    std::sort(scores.begin(), scores.end());
+                    std::sort(scores.begin(), scores.end(), std::greater<>());
 
                     std::ofstream outfile("../scoreboard.txt");
                     for(unsigned int i = 0; i < scores.size(); i++)
@@ -205,8 +204,8 @@ void SnakeSFMLController::drawScores()
 
     for (auto i = 0; i < vector_size; ++i)
     {
-        ScoreText.setString(std::to_string(i) + ") " + std::to_string(scores[i]));
-        ScoreText.setPosition(300.f, 100 + 50 * i);
+        ScoreText.setString(std::to_string(i + 1) + ") " + std::to_string(scores[i]));
+        ScoreText.setPosition(300.f, 100.f + 50.f * static_cast<float>(i));
 
         window.draw(ScoreText);
     }
